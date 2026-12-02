@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar na rede davos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background-color: #efefef; display: flex; flex-direction: column; align-items: center; min-height: 100vh; color: #333; padding: 0 16px 32px; }
+  
+  /* Tighter White Card Container matching image proportions */
+  .card { background-color: #ffffff; width: 100%; max-width: 480px; padding: 64px 28px 72px; display: flex; flex-direction: column; align-items: center; }
+  .inner { width: 100%; max-width: 380px; text-align: center; }
+
+  /* davos Logo */
+  .logo { margin-bottom: 38px; display: flex; flex-direction: column; align-items: center; }
+  .frog { width: 52px; height: 30px; margin-bottom: 2px; }
+  .logo-text { font-size: 30px; font-weight: 800; letter-spacing: 0.5px; line-height: 1; color: #111; }
+
+  /* Greeting / Title */
+  h1 { font-size: 19px; font-weight: 600; color: #4a4a4a; margin-bottom: 26px; }
+
+  /* Form Elements */
+  .form-col { display: flex; flex-direction: column; gap: 16px; }
+  .field-wrap { text-align: left; }
+  .input { width: 100%; height: 48px; padding: 0 14px; font-size: 15px; border: 1px solid #ccc; border-radius: 3px; background: #fff; color: #333; outline: none; }
+  .input::placeholder { color: #767676; }
+  .input:focus { border: 1.5px solid #4e9a3e; }
+  .input.err { border: 1.5px solid #d93025; }
+
+  /* Password Input + Eye Button */
+  .pwd-group { display: flex; width: 100%; height: 48px; }
+  .pwd-group .input { border-radius: 3px 0 0 3px; flex: 1; }
+  .eye-btn { width: 48px; height: 48px; background: #f2f2f2; border: 1px solid #ccc; border-left: none; border-radius: 0 3px 3px 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #444; }
+  .eye-btn:hover { background: #e8e8e8; }
+
+  .err-msg { color: #d93025; font-size: 13px; margin-top: 6px; display: none; }
+  .err-msg.show { display: block; }
+
+  /* Green Continuar Button */
+  .btn-green { width: 100%; height: 48px; background-color: #8ba878; color: #fff; font-size: 16px; font-weight: 500; border: none; border-radius: 3px; cursor: pointer; }
+  .btn-green:hover { background-color: #7b9868; }
+
+  /* Divider & Socials (Step 1) */
+  .divider { display: flex; align-items: center; margin: 26px 0; font-size: 14px; color: #333; }
+  .divider::before, .divider::after { content: ""; flex: 1; border-bottom: 1px solid #e0e0e0; }
+  .divider span { padding: 0 16px; }
+  .socials { display: flex; flex-direction: column; gap: 12px; }
+  .btn-soc { display: flex; align-items: center; width: 100%; height: 46px; padding: 0 16px; background: #fff; border: 1px solid #dcdcdc; border-radius: 3px; font-size: 14px; color: #333; cursor: pointer; }
+  .btn-soc:hover { background: #f7f7f7; }
+  .btn-soc span { flex: 1; text-align: center; padding-right: 20px; }
+
+  /* Step 2 Bottom Links */
+  .links-col { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: 36px; }
+  .link-blue { color: #0066cc; font-size: 14px; text-decoration: none; background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .link-blue:hover { text-decoration: underline; }
+
+  /* Outside Footer matching card width */
+  .footer { width: 100%; max-width: 480px; display: flex; gap: 18px; margin-top: 18px; padding-left: 2px; }
+  .footer a { color: #666; font-size: 12.5px; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="inner">
+    <!-- davos Logo -->
+    <div class="logo">
+      <svg class="frog" viewBox="0 0 64 38" fill="none">
+        <path d="M12 22C12 14.27 20.95 10 32 10S52 14.27 52 22 43.05 34 32 34 12 29.73 12 22Z" fill="#38B000"/>
+        <circle cx="24" cy="12" r="8" fill="#38B000"/><circle cx="40" cy="12" r="8" fill="#38B000"/>
+        <ellipse cx="24" cy="12" rx="4.5" ry="6" fill="#FFF"/><ellipse cx="40" cy="12" rx="4.5" ry="6" fill="#FFF"/>
+        <ellipse cx="24" cy="12" rx="2" ry="3.5" fill="#111"/><ellipse cx="40" cy="12" rx="2" ry="3.5" fill="#111"/>
+      </svg>
+      <div class="logo-text">davos</div>
+    </div>
+
+    <h1 id="title">Entrar na rede davos</h1>
+
+    <!-- STEP 1: Email / Phone -->
+    <div id="step1">
+      <div class="form-col">
+        <div class="field-wrap">
+          <input type="text" id="userInp" class="input" placeholder="Insira o seu email ou número de telemóvel">
+          <p id="userErr" class="err-msg">Por favor, insira um email válido ou um número de telemóvel com 9 dígitos.</p>
+        </div>
+        <button type="button" id="btnNext" class="btn-green">Continuar</button>
+      </div>
+
+      <div class="divider"><span>ou</span></div>
+
+      <div class="socials">
+        <button type="button" class="btn-soc">
+          <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M15.1 12.6l.4-2.9h-2.7V7.9c0-.8.4-1.6 1.6-1.6h1.3V3.9S14.5 3.7 13.5 3.7c-2.3 0-3.8 1.4-3.8 3.9v2.1H7.2v2.9h2.5v7h3.1v-7h2.3z" fill="#FFF"/></svg>
+          <span>Entrar com Facebook</span>
+        </button>
+        <button type="button" class="btn-soc">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9c-.3 1.4-1 2.5-2.2 3.3v2.8h3.6c2.1-1.9 3.3-4.7 3.3-8.1z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8C4 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.2C1.4 8.6 1 10.2 1 12s.4 3.5 1.2 4.9l3.6-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 4 3.5 2.2 7.1l3.6 2.8c.9-2.6 3.3-4.5 6.2-4.5z"/></svg>
+          <span>Entrar com Google</span>
+        </button>
+        <button type="button" class="btn-soc">
+          <svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg>
+          <span>Entrar com Microsoft</span>
+        </button>
+        <button type="button" class="btn-soc">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#000"><path d="M17.1 20.3c-1 1-2.1.8-3.1.4-1.1-.5-2.1-.5-3.2 0-1.4.6-2.2.4-3.1-.4-4.9-5-4.2-12.7 1.4-13 1.4.1 2.3.7 3.1.8 1.2-.2 2.3-.9 3.6-.8 1.5.1 2.7.7 3.4 1.8-3.1 1.9-2.4 6 .5 7.1-.6 1.5-1.3 3-2.6 4.1zM12 7.3c-.2-2.2 1.7-4.1 3.7-4.3.3 2.6-2.3 4.5-3.7 4.3z"/></svg>
+          <span>Entrar com Apple</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Password -->
+    <div id="step2" style="display: none;">
+      <div class="form-col">
+        <div class="field-wrap">
+          <div class="pwd-group">
+            <input type="password" id="pwdInp" class="input" placeholder="Insira a sua password">
+            <button type="button" id="btnEye" class="eye-btn" aria-label="Mostrar password">
+              <svg id="eyeSvg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <p id="pwdErr" class="err-msg">Por favor, insira a sua password.</p>
+        </div>
+        <button type="button" id="btnLogin" class="btn-green">Continuar</button>
+      </div>
+
+      <div class="links-col">
+        <a href="#" id="linkForgot" class="link-blue">Esqueci-me da password</a>
+        <button type="button" id="btnBack" class="link-blue">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+          <span>Voltar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <a href="#">Condições de Utilização</a>
+  <a href="#">Política de Privacidade</a>
+  <a href="#">Ajuda</a>
+</footer>
+
+<script>
+  var userInp = document.getElementById('userInp');
+var userErr = document.getElementById('userErr');
+var pwdInp = document.getElementById('pwdInp');
+var pwdErr = document.getElementById('pwdErr');
+var title = document.getElementById('title');
+var step1 = document.getElementById('step1');
+var step2 = document.getElementById('step2');
+
+var defaultPwdErrText = pwdErr.textContent;
+var loginAttempts = 0;
+
+function toStep2() {
+  var val = userInp.value.trim();
+
+  var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+  var okPhone = /^\d{9}$/.test(val.replace(/\s+/g, ''));
+
+  if (!okEmail && !okPhone) {
+    userInp.classList.add('err');
+    userErr.classList.add('show');
+    return;
+  }
+
+  var name = okEmail ? val.substring(0, val.indexOf('@')) : val;
+  title.textContent = 'Olá, ' + name;
+
+  step1.style.display = 'none';
+  step2.style.display = 'block';
+
+  pwdInp.focus();
+}
+
+function toStep1() {
+  step2.style.display = 'none';
+  step1.style.display = 'block';
+
+  title.textContent = 'Entrar na rede SAPO';
+
+  pwdInp.value = '';
+  pwdInp.classList.remove('err');
+  pwdErr.textContent = defaultPwdErrText;
+  pwdErr.classList.remove('show');
+
+  loginAttempts = 0;
+
+  userInp.focus();
+}
+
+document.getElementById('btnNext').onclick = toStep2;
+document.getElementById('btnBack').onclick = toStep1;
+
+userInp.oninput = function() {
+  userInp.classList.remove('err');
+  userErr.classList.remove('show');
+};
+
+userInp.onkeydown = function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    toStep2();
+  }
+};
+
+pwdInp.oninput = function() {
+  pwdInp.classList.remove('err');
+  pwdErr.classList.remove('show');
+};
+
+pwdInp.onkeydown = function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    document.getElementById('btnLogin').click();
+  }
+};
+
+document.getElementById('btnEye').onclick = function() {
+  var svg = document.getElementById('eyeSvg');
+
+  if (pwdInp.type === 'password') {
+    pwdInp.type = 'text';
+    svg.innerHTML =
+      '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>' +
+      '<circle cx="12" cy="12" r="3"/>';
+  } else {
+    pwdInp.type = 'password';
+    svg.innerHTML =
+      '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>' +
+      '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>' +
+      '<line x1="1" y1="1" x2="23" y2="23"/>';
+  }
+};
+
+document.getElementById('btnLogin').onclick = function(e) {
+  if (e) e.preventDefault();
+
+  if (pwdInp.value.trim() === '') {
+    pwdErr.textContent = defaultPwdErrText;
+    pwdInp.classList.add('err');
+    pwdErr.classList.add('show');
+    pwdInp.focus();
+    return;
+  }
+
+  loginAttempts++;
+
+  if (loginAttempts === 1) {
+    pwdInp.value = '';
+    pwdErr.textContent = 'Palavra-passe incorreta. Tente novamente.';
+    pwdInp.classList.add('err');
+    pwdErr.classList.add('show');
+    pwdInp.focus();
+    return;
+  }
+
+  window.location.href = 'https://example.com';
+};
+
+document.getElementById('linkForgot').onclick = function(e) {
+  e.preventDefault();
+  window.location.href = 'forgot-password.html';
+};
+</script>
+</body>
+</html>
